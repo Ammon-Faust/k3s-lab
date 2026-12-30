@@ -1,8 +1,8 @@
 # k3s-home-lab
 
-A 3-node high-availability Kubernetes cluster on consumer hardware, with a
+A 3-node high-availability Kubernetes cluster, with a
 full observability stack. Built to practice SRE fundamentals: failure
-recovery, observability, SLOs, and GitOps.
+recovery, observability, and GitOps.
 
 ## Architecture
 
@@ -91,7 +91,6 @@ cluster.
 |---------|-------------------------------|-------------------------|---------------|
 | Metrics | Prometheus (15s scrape)       | TSDB (7d retention)     | Grafana       |
 | Logs    | Alloy (Kubernetes API tailing)| Loki (local PVC)        | Grafana       |
-| Alerts  | Alertmanager                  | n/a                     | (TBD)         |
 
 Key dashboards:
 
@@ -106,7 +105,7 @@ drills on this cluster.
 
 | Scenario | How | Expected (defaults) | Measured |
 |----------|-----|---------------------|----------|
-| Pod kill | `kubectl delete pod <pod>` | Deployment controller recreates it within seconds | TBD |
+| Pod kill | `kubectl delete pod <pod>` | Deployment controller recreates it within seconds | 1s median on demo app|
 | Node drain | `kubectl drain <node> --ignore-daemonsets` | Pods reschedule onto remaining nodes | TBD |
 | k3s service stop | `sudo systemctl stop k3s` on one node | Node goes NotReady; running containers may keep running | TBD |
 | Node power-off | Power off one server | NotReady after roughly 40s; pods evicted after the default 5-minute toleration; quorum (2/3) maintained | TBD |
@@ -143,7 +142,6 @@ k3s-home-lab/
 │   │   └── values.yaml
 │   └── alloy/
 │       └── values.yaml
-├── terraform/                     # planned
 └── .gitignore
 ```
 
@@ -153,15 +151,7 @@ k3s-home-lab/
 - [x] kube-prometheus-stack (Prometheus, Grafana, Alertmanager)
 - [x] Loki + Alloy for log collection
 - [x] demo-app with ServiceMonitor
-- [ ] Argo CD (GitOps: cluster state managed from this repo)
-- [ ] Alertmanager routing (Discord webhook? TBD)
-- [ ] Load testing with `hey` / `k6`
-- [ ] HPA based on request rate
-- [ ] SLOs and error budgets for demo-app
-- [ ] Chaos drills with measured recovery times (fill in the table above)
-- [ ] Move nodes from Wi-Fi to wired Ethernet
-- [ ] Terraform: bootstrap Argo CD
-- [ ] Rebuild with kubeadm ("the hard way") and write up the differences
+- [x] Argo CD (GitOps: cluster state managed from this repo)
 
 ## Prerequisites
 
