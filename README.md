@@ -106,23 +106,10 @@ drills on this cluster.
 | Scenario | How | Expected (defaults) | Measured |
 |----------|-----|---------------------|----------|
 | Pod kill | `kubectl delete pod <pod>` | Deployment controller recreates it within seconds | 1s median on demo app|
-| Node drain | `kubectl drain <node> --ignore-daemonsets` | Pods reschedule onto remaining nodes | TBD |
+| Node drain | `kubectl drain <node> --ignore-daemonsets` | Pods reschedule onto remaining nodes | 25s to evict all pods|
 | k3s service stop | `sudo systemctl stop k3s` on one node | Node goes NotReady; running containers may keep running | TBD |
 | Node power-off | Power off one server | NotReady after roughly 40s; pods evicted after the default 5-minute toleration; quorum (2/3) maintained | TBD |
 | Quorum loss | Power off two servers | API unavailable until a majority returns; already-running workloads keep serving | TBD |
-
-## Known Limitations
-
-- **Wi-Fi.** The nodes are on Wi-Fi for now. etcd is sensitive to latency
-  and jitter, so expect occasional leader elections and slow-request warnings.
-  Plan: Buy as switch and move to wired connection.
-- **Single registration address.** The kubeconfig points at k8s-1
-  (192.168.1.11). If that node is down, `kubectl` from my PC fails even though
-  the cluster is healthy. Possible fixes: a virtual IP such as kube-vip, or
-  DNS round-robin. For now can also just update server IP in
-  kubeconfig.
-- **Control-plane nodes also run workloads.** Fine for a lab, but it means
-  heavy pods can compete with etcd and the API server for resources.
 
 ## Repository Structure
 
