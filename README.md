@@ -107,8 +107,8 @@ drills on this cluster.
 |----------|-----|---------------------|----------|
 | Pod kill | `kubectl delete pod <pod>` | Deployment controller recreates it within seconds | 1s median on demo app|
 | Node drain | `kubectl drain <node> --ignore-daemonsets` | Pods reschedule onto remaining nodes | 25s to evict all pods|
-| k3s service stop | `sudo systemctl stop k3s` on one node | Node goes NotReady; running containers may keep running | 2m 25s down, 8s recovery time |
-| Node power-off | Power off one server | NotReady after roughly 40s; pods evicted after the default 5-minute toleration; quorum (2/3) maintained | TBD |
+| k3s service stop | `sudo systemctl stop k3s` on one node | Node goes NotReady; running containers may keep running | NotReady after ~44s; down 2m25s (under the 5-min toleration, so no pods moved); Ready ~8s after restart |
+| Node power-off | Power off one server | NotReady after roughly 40s; pods evicted after the default 5-minute toleration; quorum (2/3) maintained | NotReady after ~48s; node back Ready 3m05s after power-off (including boot and Wi-Fi reconnect); under the 5-min toleration, so no pods evicted |
 | Quorum loss | Power off two servers | API unavailable until a majority returns; already-running workloads keep serving | TBD |
 
 ## Repository Structure
